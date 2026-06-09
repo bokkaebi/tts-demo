@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS Demo Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    <main class="app-container">
+        <!-- Chat Pane -->
+        <section class="chat-pane">
+            <header class="chat-header">
+                <div class="bot-avatar">
+                    <div class="pulse-ring"></div>
+                </div>
+                <div class="header-info">
+                    <h1>Nexus AI</h1>
+                    <p>Voice-enabled Assistant</p>
+                </div>
+                <div class="header-actions">
+                    <label for="voice-upload" class="upload-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        Upload Voice
+                    </label>
+                    <input type="file" id="voice-upload" accept="audio/wav" style="display: none;">
+                </div>
+            </header>
+            
+            <div class="chat-box" id="chat-box">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hello! I'm Nexus, your voice-enabled assistant. How can I help you today?
+                    </div>
+                </div>
+            </div>
+
+            <form class="input-area" id="chat-form">
+                <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off" required>
+                <button type="submit" id="send-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- Settings Pane -->
+        <aside class="settings-pane">
+            <div class="settings-header">
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <label for="system-prompt">LLM System Prompt</label>
+                    <textarea id="system-prompt" rows="3">You are a helpful assistant. Keep responses concise.</textarea>
+                </div>
+
+                <h3>TTS Parameters</h3>
+                
+                <div class="setting-group">
+                    <label>Temperature (<span id="temp-val">0.8</span>)</label>
+                    <input type="range" id="tts-temp" min="0.1" max="2.0" step="0.1" value="0.8">
+                </div>
+
+                <div class="setting-group">
+                    <label>Exaggeration (<span id="exag-val">0.0</span>)</label>
+                    <input type="range" id="tts-exag" min="-1.0" max="2.0" step="0.1" value="0.0">
+                </div>
+
+                <div class="setting-group">
+                    <label>Repetition Penalty (<span id="rep-val">1.2</span>)</label>
+                    <input type="range" id="tts-rep" min="0.5" max="2.0" step="0.1" value="1.2">
+                </div>
+
+                <div class="setting-group">
+                    <label>Top P (<span id="topp-val">0.95</span>)</label>
+                    <input type="range" id="tts-topp" min="0.1" max="1.0" step="0.05" value="0.95">
+                </div>
+
+                <div class="setting-group">
+                    <label>Top K (<span id="topk-val">1000</span>)</label>
+                    <input type="range" id="tts-topk" min="1" max="2000" step="10" value="1000">
+                </div>
+
+                <div class="setting-group">
+                    <label>CFG Weight (<span id="cfg-val">0.0</span>)</label>
+                    <input type="range" id="tts-cfg" min="0.0" max="5.0" step="0.1" value="0.0">
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

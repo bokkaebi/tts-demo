@@ -1,0 +1,8 @@
+openai>=1.0.0
+chatterbox-tts
+sounddevice
+setuptools<70
+fastapi
+uvicorn
+websockets
+python-multipart
